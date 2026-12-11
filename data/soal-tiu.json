@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tiu-001",
+    "materi": "Penalaran Numerik",
+    "tipe": "biasa",
+    "pertanyaan": "Jika sebuah paket latihan soal terdiri dari 10 soal dan Anda telah menyelesaikan 30% dari total paket tersebut, berapa soal lagi yang belum dikerjakan?",
+    "pilihan": [
+      "7 soal",
+      "3 soal",
+      "6 soal",
+      "8 soal"
+    ],
+    "jawaban": 0,
+    "pembahasan": "30% dari 10 soal adalah 3 soal yang sudah dikerjakan. Sisa soal yang belum dikerjakan adalah 10 - 3 = 7 soal."
+  },
+  {
+    "id": "tiu-002",
+    "materi": "Deret Angka",
+    "tipe": "biasa",
+    "pertanyaan": "Angka berikutnya pada deret 2, 6, 12, 20, 30, ... adalah...",
+    "pilihan": [
+      "42",
+      "40",
+      "36",
+      "44"
+    ],
+    "jawaban": 0,
+    "pembahasan": "Selisih antar suku bertambah 2 setiap langkah: +4, +6, +8, +10, maka langkah berikutnya +12 -> 30 + 12 = 42."
+  },
+  {
+    "id": "tiu-003",
+    "materi": "Penalaran Logis",
+    "tipe": "biasa",
+    "pertanyaan": "Semua peserta yang mendaftar paket aktif dapat mengakses bank soal tanpa batas. Rudi mendaftar paket aktif. Simpulan yang tepat adalah...",
+    "pilihan": [
+      "Rudi dapat mengakses bank soal tanpa batas",
+      "Rudi hanya memiliki kuota gratis 10 soal",
+      "Semua peserta selain Rudi tidak memiliki paket aktif",
+      "Rudi belum tentu dapat mengakses bank soal"
+    ],
+    "jawaban": 0,
+    "pembahasan": "Premis mayor menyatakan semua peserta paket aktif mendapat akses tanpa batas, dan premis minor menyatakan Rudi memiliki paket aktif, sehingga Rudi mendapat akses tanpa batas."
+  },
+  {
+    "id": "tiu-004",
+    "materi": "Penalaran Analitis",
+    "tipe": "biasa",
+    "pertanyaan": "Tiga sesi latihan X, Y, dan Z selesai secara berurutan tanpa jeda. Sesi Y selesai setelah sesi X, dan sesi Z selesai sebelum sesi Y. Urutan selesai dari paling awal adalah...",
+    "pilihan": [
+      "X, Z, Y",
+      "Z, X, Y",
+      "X, Y, Z",
+      "Y, Z, X"
+    ],
+    "jawaban": 1,
+    "pembahasan": "Z selesai sebelum Y, dan Y selesai setelah X. Jika X selesai lebih dulu sebelum Z (X -> Z -> Y), maka urutan selesainya Z paling awal, lalu X, lalu Y."
+  }
+]
