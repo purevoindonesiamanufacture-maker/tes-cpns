@@ -57,22 +57,24 @@ export async function POST(request: NextRequest) {
 
     const durasiHari = Math.max(1, Number(paketDipilih.durasiHari) || 30);
     const sekarang = new Date();
+    const mulaiPada = sekarang.toISOString();
     const berakhirPada = new Date(
       sekarang.getTime() + durasiHari * 24 * 60 * 60 * 1000
     ).toISOString();
+    const orderId = `PKT-${Date.now()}`;
 
     const userId = userData.user.id;
 
-    // Upsert ke tabel langganan (sesuaikan nama tabel/kolom bila di skema Supabase berbeda)
     const { error: upsertError } = await supabaseServer
       .from("langganan")
       .upsert(
         {
           user_id: userId,
           paket: paketDipilih.id,
-          aktif: true,
-          diperbarui_pada: sekarang.toISOString(),
+          status: "aktif",
+          mulai_pada: mulaiPada,
           berakhir_pada: berakhirPada,
+          order_id: orderId,
         },
         { onConflict: "user_id" }
       );
@@ -89,11 +91,13 @@ export async function POST(request: NextRequest) {
       paket: paketDipilih.id,
       namaPaket: paketDipilih.nama,
       durasiHari,
+      mulaiPada,
       berakhirPada,
+      orderId,
     });
   } catch (err) {
     const pesan =
       err instanceof Error ? err.message : "Terjadi kesalahan saat aktivasi paket.";
     return NextResponse.json({ error: pesan }, { status: 500 });
   }
-      }
+}
