@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tkp-001",
+    "materi": "Pelayanan Publik",
+    "tipe": "TKP",
+    "pertanyaan": "Seorang warga datang menjelang jam tutup loket dengan berkas yang kurang satu lampiran fotokopi dan terlihat kebingungan. Sikap Anda adalah...",
+    "pilihan": [
+      "Menjelaskan bagian yang kurang dengan ramah, memberi tahu solusi terdekat, dan membantu mengarahkan prosesnya",
+      "Meminta warga datang besok pagi karena jam pelayanan hampir habis",
+      "Menolak berkasnya di tempat tanpa memberikan penjelasan lanjutan",
+      "Meminta warga mengurus sendiri tanpa memberi informasi prosedur"
+    ],
+    "skor": [4, 2, 1, 1],
+    "pembahasan": "Memberikan penjelasan yang jelas, solusi yang tepat, dan pelayanan yang ramah mencerminkan orientasi pelayanan publik yang responsif."
+  },
+  {
+    "id": "tkp-002",
+    "materi": "Kerja Sama Tim",
+    "tipe": "TKP",
+    "pertanyaan": "Dalam sebuah tim proyek, seorang anggota mengalami kendala teknis sehingga target harian tim terancam mundur. Langkah terbaik Anda adalah...",
+    "pilihan": [
+      "Menawarkan bantuan sesuai kapasitas sambil berdiskusi mencari jalan keluar bersama agar target tetap tercapai",
+      "Membiarkannya menyelesaikan sendiri karena itu bagian tugasnya",
+      "Melaporkan kesalahannya ke atasan sebelum mencoba membantu",
+      "Mengambil alih seluruh pekerjaannya tanpa komunikasi yang jelas"
+    ],
+    "skor": [4, 1, 2, 3],
+    "pembahasan": "Kolaborasi terbuka dan saling membantu menyelesaikan hambatan menjaga kekompakan serta pencapaian target tim."
+  },
+  {
+    "id": "tkp-003",
+    "materi": "Profesionalisme",
+    "tipe": "TKP",
+    "pertanyaan": "Saat mengerjakan laporan penting, Anda menyadari ada kekeliruan data pada bagian yang sudah dikirim ke rekan kerja. Tindakan Anda adalah...",
+    "pilihan": [
+      "Segera menginformasikan kekeliruan tersebut, mengirimkan revisi yang benar, dan memperbaiki alur pengecekan ke depan",
+      "Menunggu apakah ada yang menyadarinya terlebih dahulu",
+      "Mengirim revisi diam-diam tanpa memberi tahu rekan kerja",
+      "Menyalahkan keterbatasan waktu agar kesalahan maklum"
+    ],
+    "skor": [4, 1, 2, 1],
+    "pembahasan": "Tanggung jawab penuh atas akurasi kerja ditunjukkan dengan mengakui kekeliruan secara jujur, memperbaikinya cepat, dan mencegah terulangnya masalah."
+  },
+  {
+    "id": "tkp-004",
+    "materi": "Adaptasi & Inovasi",
+    "tipe": "TKP",
+    "pertanyaan": "Unit kerja Anda menerapkan sistem pencatatan digital baru yang awalnya membuat proses terasa lebih lambat. Sikap Anda adalah...",
+    "pilihan": [
+      "Cepat mempelajari fitur sistem baru, mencatat kendala teknis untuk perbaikan, dan membantu rekan yang kesulitan",
+      "Tetap memakai cara lama secara diam-diam agar lebih cepat",
+      "Mengeluh kepada rekan kerja bahwa sistem baru merepotkan",
+      "Menunggu instruksi khusus sebelum mencoba menggunakan sistem"
+    ],
+    "skor": [4, 1, 2, 2],
+    "pembahasan": "Beradaptasi aktif terhadap perubahan sistem serta membantu tim menyesuaikan diri mendukung peningkatan efektivitas kerja."
+  }
+]
