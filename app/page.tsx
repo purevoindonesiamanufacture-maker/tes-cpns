@@ -47,6 +47,9 @@ export default function HomePage() {
   const [mulaiLoading, setMulaiLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const [paketLoadingId, setPaketLoadingId] = useState<string | null>(null);
+  const [paketPesan, setPaketPesan] = useState<string | null>(null);
+
   // State sesi latihan aktif
   const [sesiId, setSesiId] = useState<string | null>(null);
   const [soalList, setSoalList] = useState<SoalUntukKlien[]>([]);
@@ -143,6 +146,46 @@ export default function HomePage() {
 
   async function handleLogout() {
     await supabase.auth.signOut();
+  }
+
+  async function handlePilihPaket(paketId: string) {
+    if (!token) {
+      setErrorMsg("Silakan login terlebih dahulu sebelum memilih paket.");
+      return;
+    }
+
+    setPaketLoadingId(paketId);
+    setPaketPesan(null);
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch("/api/paket", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ paketId }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || "Gagal mengaktifkan paket.");
+      }
+
+      setPaketPesan(
+        `Paket ${data.namaPaket || paketId} aktif hingga ${new Date(
+          data.berakhirPada
+        ).toLocaleDateString("id-ID")}.`
+      );
+      await ambilStatusPengguna(token);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Terjadi kesalahan saat memilih paket."
+      );
+    } finally {
+      setPaketLoadingId(null);
+    }
   }
 
   async function handleMulaiSesi() {
@@ -541,4 +584,142 @@ export default function HomePage() {
                       } disabled:cursor-default`}
                     >
                       <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-xs font-bold text-slate-700">
-     
+                        {huruf}
+                      </span>
+                      <span className="leading-relaxed">{teksOpsi}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Tombol Kirim & Navigasi */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    disabled={indeksAktif === 0}
+                    onClick={() => handlePindahSoal(indeksAktif - 1)}
+                    className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                  >
+                    Sebelumnya
+                  </button>
+                  <button
+                    type="button"
+                    disabled={indeksAktif >= soalList.length - 1}
+                    onClick={() => handlePindahSoal(indeksAktif + 1)}
+                    className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                  >
+                    Berikutnya
+                  </button>
+                </div>
+
+                {!feedbackAktif ? (
+                  <button
+                    type="button"
+                    disabled={pilihanDipilih === null || kirimLoading}
+                    onClick={handleKirimJawaban}
+                    className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {kirimLoading ? "Menilai..." : "Kirim Jawaban"}
+                  </button>
+                ) : (
+                  indeksAktif < soalList.length - 1 && (
+                    <button
+                      type="button"
+                      onClick={() => handlePindahSoal(indeksAktif + 1)}
+                      className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    >
+                      Lanjut ke Soal Berikutnya
+                    </button>
+                  )
+                )}
+              </div>
+
+              {/* Hasil & Pembahasan */}
+              {feedbackAktif && (
+                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {soalAktif.tipe === "TKP" ? (
+                      <span className="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
+                        Skor TKP: {feedbackAktif.jawaban.skorDiperoleh ?? 0} poin
+                      </span>
+                    ) : feedbackAktif.jawaban.benar ? (
+                      <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">
+                        Jawaban Benar (+{feedbackAktif.jawaban.skorDiperoleh ?? 5} poin)
+                      </span>
+                    ) : (
+                      <span className="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-800">
+                        Jawaban Kurang Tepat (0 poin)
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Pembahasan
+                  </p>
+                  <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                    {feedbackAktif.pembahasan || "Pembahasan tidak tersedia."}
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Katalog Paket Langganan */}
+          {Array.isArray(DAFTAR_PAKET) && DAFTAR_PAKET.length > 0 && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="text-base font-bold text-slate-900">
+                Paket Akses Latihan
+              </h2>
+              <p className="mt-1 text-xs text-slate-600">
+                Kuota gratis awal 10 soal. Pilih paket untuk latihan tanpa batas.
+              </p>
+
+              {paketPesan && (
+                <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+                  {paketPesan}
+                </div>
+              )}
+
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {DAFTAR_PAKET.map((pkt: PaketLangganan) => {
+                  const sedangProses = paketLoadingId === pkt.id;
+                  return (
+                    <div
+                      key={pkt.id}
+                      className="flex flex-col justify-between rounded-xl border border-slate-200 p-4"
+                    >
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900">{pkt.nama}</h3>
+                        <p className="mt-1 text-lg font-extrabold text-blue-700">
+                          {pkt.hargaLabel || `Rp ${pkt.harga.toLocaleString("id-ID")}`}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-500">
+                          Durasi: {pkt.durasiHari} hari
+                        </p>
+                        {pkt.deskripsi && (
+                          <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                            {pkt.deskripsi}
+                          </p>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={sedangProses || Boolean(paketLoadingId)}
+                        onClick={() => handlePilihPaket(pkt.id)}
+                        className="mt-4 w-full rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {sedangProses ? "Mengaktifkan..." : "Pilih Paket"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}
