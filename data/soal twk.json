@@ -1,0 +1,72 @@
+[
+  {
+    "id": "twk-001",
+    "materi": "Pancasila",
+    "tipe": "biasa",
+    "pertanyaan": "Nilai kemanusiaan yang adil dan beradab dalam sila kedua Pancasila tercermin dalam sikap berikut, kecuali...",
+    "pilihan": [
+      "Mengakui persamaan derajat, hak, dan kewajiban asasi setiap manusia",
+      "Mengembangkan sikap saling mencintai sesama manusia",
+      "Mengutamakan kepentingan pribadi di atas kepentingan bersama",
+      "Menjunjung tinggi nilai-nilai kemanusiaan dan tenggang rasa"
+    ],
+    "jawaban": 2,
+    "pembahasan": "Mengutamakan kepentingan pribadi di atas kepentingan bersama bertentangan dengan nilai kemanusiaan yang adil dan beradab serta semangat gotong royong."
+  },
+  {
+    "id": "twk-002",
+    "materi": "UUD 1945",
+    "tipe": "biasa",
+    "pertanyaan": "Berdasarkan UUD 1945 hasil amandemen, kekuasaan membentuk undang-undang berada di tangan...",
+    "pilihan": [
+      "Dewan Perwakilan Rakyat (DPR) dengan persetujuan Presiden",
+      "Presiden sepenuhnya secara mandiri",
+      "Majelis Permusyawaratan Rakyat (MPR)",
+      "Mahkamah Agung (MA)"
+    ],
+    "jawaban": 0,
+    "pembahasan": "Sesuai Pasal 20 ayat (1) dan (2) UUD 1945, DPR memegang kekuasaan membentuk undang-undang dan setiap rancangan undang-undang dibahas oleh DPR dan Presiden untuk mendapat persetujuan bersama."
+  },
+  {
+    "id": "twk-003",
+    "materi": "NKRI",
+    "tipe": "biasa",
+    "pertanyaan": "Wawasan Nusantara memandang wilayah Indonesia sebagai satu kesatuan yang utuh dalam aspek berikut, kecuali...",
+    "pilihan": [
+      "Kesatuan politik",
+      "Kesatuan ekonomi dan sosial budaya",
+      "Kesatuan pertahanan dan keamanan",
+      "Kesatuan kepentingan daerah di luar kepentingan nasional"
+    ],
+    "jawaban": 3,
+    "pembahasan": "Wawasan Nusantara menekankan kesatuan kepentingan nasional di atas kepentingan daerah atau golongan sempit."
+  },
+  {
+    "id": "twk-004",
+    "materi": "Bhinneka Tunggal Ika",
+    "tipe": "biasa",
+    "pertanyaan": "Semboyan Bhinneka Tunggal Ika pertama kali tercatat dalam kitab kakawin yang ditulis oleh...",
+    "pilihan": [
+      "Mpu Tantular dalam Kakawin Sutasoma",
+      "Mpu Prapanca dalam Nagarakretagama",
+      "Mpu Kanwa dalam Arjunawiwaha",
+      "Mpu Sedah dalam Bharatayudha"
+    ],
+    "jawaban": 0,
+    "pembahasan": "Ungkapan 'Bhinneka Tunggal Ika, tan hana dharma mangrwa' berasal dari Kakawin Sutasoma karya Mpu Tantular."
+  },
+  {
+    "id": "twk-005",
+    "materi": "Integritas & Etika Publik",
+    "tipe": "TKP",
+    "pertanyaan": "Saat sedang mengurus berkas layanan publik, seorang pemohon menawarkan imbalan cepat agar berkasnya didahulukan melewati antrean resmi. Sikap Anda adalah...",
+    "pilihan": [
+      "Menolak dengan sopan dan memproses berkas sesuai antrean serta prosedur resmi",
+      "Menolak dan meminta rekan kerja lain yang menangani agar tidak canggung",
+      "Menerima jika jumlahnya kecil selama pekerjaan tetap selesai",
+      "Menunda berkasnya agar pemohon tidak memaksa lagi"
+    ],
+    "skor": [4, 3, 1, 2],
+    "pembahasan": "Menolak imbalan secara tegas namun sopan serta mengikuti prosedur dan antrean resmi menunjukkan integritas dan keadilan layanan publik."
+  }
+]
